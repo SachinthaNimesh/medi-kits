@@ -9,6 +9,7 @@ export interface KitItem {
   readonly description: string;
   readonly optional?: boolean;
   readonly complimentary?: boolean;
+  readonly imageHtml?: string;
 }
 
 export interface Kit {

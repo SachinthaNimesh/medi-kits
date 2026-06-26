@@ -16,7 +16,7 @@ export const KITS: readonly Kit[] = [
   {
     id: 'medicine',
     name: 'Medicine Kit',
-    icon: '🩺',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>',
     cssClass: 'kit-medicine',
     description:
       'Essential clinical examination tools for your medicine rotations. Everything you need for a thorough patient examination.',
@@ -102,7 +102,7 @@ export const KITS: readonly Kit[] = [
   {
     id: 'surgery',
     name: 'Surgery, Gyn & Obs Kit',
-    icon: '⚕️',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
     cssClass: 'kit-surgery',
     description:
       'Specialized tools for surgery, gynaecology, and obstetrics clinical examinations and rotations.',
@@ -146,7 +146,7 @@ export const KITS: readonly Kit[] = [
   {
     id: 'paediatrics',
     name: 'Paediatrics Kit',
-    icon: '👶',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M22.5 3 21 4.5"/><path d="M14 6c-3.1 0-7 2.3-7 6.4 0 2.2 1.5 4.3 3.6 5.3a6.8 6.8 0 0 0 10.3-4C21.6 10.5 19.3 6 14 6Z"/><path d="M11.6 21c-.8.6-2 .7-2.8.2-1.2-.9-3.7-1.3-4.8-1.5a1.8 1.8 0 0 1-1.3-2.3 2 2 0 0 1 1.7-1.3C5.5 16 6.8 16.5 8 17"/><path d="M21 8.8a1.3 1.3 0 0 0-1.2-1 2 2 0 0 0-2 1.3c-.6 1.8 1.3 3 2.1 3.5.3.1.5-.2.5-.5z"/></svg>',
     cssClass: 'kit-paediatrics',
     description:
       'Child-friendly examination tools and developmental assessment materials for paediatric clinical rotations.',
@@ -258,7 +258,7 @@ export const KITS: readonly Kit[] = [
   {
     id: 'complimentary',
     name: 'Complimentary Pack',
-    icon: '🎁',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
     cssClass: 'kit-complimentary',
     description:
       'Free accessories included with any kit purchase. Our gift to help you through clinical rotations!',
@@ -308,15 +308,8 @@ export function findKitById(kitId: string): Kit | undefined {
   return KITS.find((k) => k.id === kitId);
 }
 
-/** Sum of all individual item prices in a kit (non-optional items only for comparison) */
+/** Sum of ALL individual item prices in a kit (for comparison against kit price) */
 export function getKitIndividualTotal(kit: Kit): number {
-  return kit.items
-    .filter((i) => !i.optional)
-    .reduce((sum, item) => sum + item.price, 0);
-}
-
-/** Sum of ALL item prices including optional */
-export function getKitFullTotal(kit: Kit): number {
   return kit.items.reduce((sum, item) => sum + item.price, 0);
 }
 
