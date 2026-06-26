@@ -142,6 +142,7 @@ button { font-family: var(--font-body); outline: none; }
 .header-right { display: flex; align-items: center; gap: 1rem; }
 
 .cart-btn {
+  position: relative;
   background: #FFFFFF;
   border: var(--border-width) solid var(--border-color); 
   color: var(--text-primary);
