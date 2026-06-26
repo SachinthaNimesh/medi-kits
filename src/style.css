@@ -749,6 +749,87 @@ button { font-family: var(--font-body); outline: none; }
 .cart-note { text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-top: 1rem; }
 
 /* ================================================
+   HOW IT WORKS
+   ================================================ */
+.how-it-works {
+  padding: 2rem 2rem 6rem;
+  border-top: var(--border-width) dashed var(--border-color);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.step {
+  background: #FFFFFF;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.step:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 9px 9px 0px var(--border-color);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: var(--border-width) solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.5rem;
+  box-shadow: 3px 3px 0px var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+/* Individual step number colors to look like playful stickers */
+.step:nth-child(1) .step-number {
+  background: #E0F2FE;
+  color: #0284C7;
+}
+
+.step:nth-child(2) .step-number {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.step:nth-child(3) .step-number {
+  background: #FFE4E6;
+  color: #E11D48;
+}
+
+.step h4 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.step p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ================================================
    FOOTER
    ================================================ */
 .footer {
